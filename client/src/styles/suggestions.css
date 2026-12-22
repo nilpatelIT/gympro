@@ -1,0 +1,105 @@
+/* ---------- AI workout suggestions ---------- */
+.sg-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 12px;
+  flex-wrap: wrap;
+}
+.sg-group {
+  padding: 0 20px 8px;
+}
+.sg-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.sg-group-head h3 {
+  font-size: 1.125rem;
+}
+.sg {
+  padding: 14px 0 14px 12px;
+  border-bottom: 1px solid #e7ece8;
+  border-left: 4px solid var(--line);
+}
+.sg.act-increase {
+  border-left-color: #1f6f4a;
+}
+.sg.act-deload {
+  border-left-color: #d98f00;
+}
+.sg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sg-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #e7ece8;
+  color: #14231b;
+}
+.sg-tag.t-increase {
+  background: #d3ecdc;
+  color: #14502f;
+}
+.sg-tag.t-deload {
+  background: #fbe9bf;
+  color: #7a4d00;
+}
+.sg-conf {
+  font-size: 0.8125rem;
+  color: var(--iron);
+}
+.sg-move {
+  margin: 6px 0;
+  font-size: 1.0625rem;
+}
+.sg-move b {
+  margin: 0 6px;
+  color: var(--iron);
+}
+.sg-why {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+}
+.sg-meta {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  color: var(--iron);
+}
+.sg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sg-actions input {
+  width: 96px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+.tg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 20px 12px;
+}
+.tg-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e7ece8;
+}
+.tg-list li:last-child {
+  border-bottom: 0;
+}
+.tg-goal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 4px 0;
+}

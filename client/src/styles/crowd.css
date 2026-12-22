@@ -1,0 +1,76 @@
+/* ---------- gym crowd forecast ---------- */
+.crowd-wrap {
+  overflow-x: auto;
+  padding: 0 20px 16px;
+}
+.crowd {
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: 100%;
+  min-width: 720px;
+  font-size: 0.8125rem;
+}
+.crowd th {
+  font-weight: 600;
+  color: var(--iron);
+  text-align: center;
+  white-space: nowrap;
+}
+.crowd tbody th {
+  text-align: left;
+  padding-right: 8px;
+}
+.crowd tr.today th {
+  text-decoration: underline;
+}
+.crowd td {
+  height: 34px;
+  min-width: 34px;
+  text-align: center;
+  border-radius: 4px;
+  background: rgba(242, 177, 52, calc(0.08 + var(--heat) * 0.82));
+  color: #14231b;
+}
+.crowd td.lvl-quiet {
+  background: rgba(60, 140, 90, calc(0.1 + var(--heat) * 0.5));
+}
+.crowd-legend {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  color: var(--iron);
+}
+.sw {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin: 0 4px 0 10px;
+  vertical-align: -1px;
+}
+.sw-quiet {
+  background: rgba(60, 140, 90, 0.4);
+}
+.sw-mod {
+  background: rgba(242, 177, 52, 0.4);
+}
+.sw-busy {
+  background: rgba(242, 177, 52, 0.95);
+}
+
+.crowd-tip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 16px 20px;
+}
+.crowd-tip div {
+  display: flex;
+  flex-direction: column;
+}
+.crowd-tip b {
+  font-size: 1.5rem;
+}
+.crowd-tip span {
+  color: var(--iron);
+  font-size: 0.875rem;
+}

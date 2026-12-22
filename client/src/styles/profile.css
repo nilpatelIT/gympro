@@ -1,0 +1,219 @@
+/* ---------- member profile (rebuilt) ---------- */
+.pf2-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  margin-bottom: 18px;
+}
+.pf2-banner {
+  height: 96px;
+  background:
+    radial-gradient(circle at 15% 120%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 55%),
+    radial-gradient(circle at 90% -20%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 50%),
+    var(--line);
+}
+.pf2-id {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 0 24px 22px;
+}
+.pf2-id > div {
+  padding-top: 14px;
+}
+.pf2-avatar {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-top: -44px;
+  border: 4px solid var(--paper);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.pf2-id h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.pf2-id p {
+  margin: 4px 0 0;
+  color: var(--iron);
+  overflow-wrap: anywhere;
+}
+.pf2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pf2-chip {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--iron);
+}
+.pf2-chip.on {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pf2-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pf2-stat {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.pf2-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+.pf2-stat span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--iron);
+}
+
+.pf2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+.pf2-col {
+  display: grid;
+  gap: 18px;
+}
+.pf2-card {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.pf2-card h3 {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.pf2-plan {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+}
+.pf2-sub {
+  margin: 4px 0 0;
+  color: var(--iron);
+  font-size: 0.9375rem;
+}
+.pf2-bar {
+  height: 8px;
+  margin: 14px 0 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pf2-bar > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.pf2-card .btn {
+  margin-top: 14px;
+}
+.pf2-trainer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pf2-trainer .pf2-mini {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+.pf2-trainer strong {
+  display: block;
+}
+.pf2-trainer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pf2-badges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pf2-badge {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.pf2-badge svg {
+  width: 26px;
+  height: 26px;
+}
+.pf2-badge.on {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.pf2-badge.on svg {
+  color: var(--accent);
+}
+.pf2-badge.off {
+  color: var(--iron);
+  opacity: 0.55;
+}
+.pf2-foot {
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+  color: var(--iron);
+}
+.pf2-foot a {
+  color: var(--accent);
+}
+@media (max-width: 800px) {
+  .pf2-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pf2-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf2-id {
+    padding: 0 16px 18px;
+  }
+}

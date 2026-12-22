@@ -1,0 +1,40 @@
+/* ---------- announcements: admin page, WhatsApp send list, member banner, reset-password pages ---------- */
+.an-list { display: grid; gap: 12px; }
+.an-card {
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between;
+  padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.an-card h3 { margin: 4px 0 2px; font-size: 1.02rem; }
+.an-meta { color: var(--iron); font-size: 0.88rem; }
+.an-type { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--accent-soft); color: var(--accent-ink); }
+.an-type.Closure, .an-type.Holiday { background: var(--bad-bg); color: var(--bad-fg); }
+.an-type.Timing { background: var(--warn-bg); color: var(--warn-fg); }
+.an-type.Offer { background: var(--ok-bg); color: var(--ok-fg); }
+.an-actions { display: flex; gap: 8px; align-items: center; }
+.an-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.an-check { display: flex; gap: 8px; align-items: center; margin: 4px 0 0; font-size: 0.92rem; }
+
+.an-bar { height: 8px; background: var(--mute-bg); border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+.an-bar i { display: block; height: 100%; background: var(--accent); }
+.an-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.an-preview { margin: 12px 0; padding: 10px 12px; background: var(--mute-bg); border-radius: var(--radius-sm); font-size: 0.9rem; white-space: pre-wrap; }
+.an-recipients { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.an-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.an-row:last-child { border-bottom: 0; }
+.an-row small { display: block; color: var(--iron); }
+.an-done { color: var(--ok-fg); font-weight: 600; font-size: 0.85rem; }
+
+.an-banners { display: grid; gap: 8px; margin-bottom: 16px; }
+.an-banner {
+  display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
+  padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  background: var(--paper); font-size: 0.93rem;
+}
+.an-banner.Closure, .an-banner.Holiday { border-left-color: var(--danger); }
+.an-banner.Timing { border-left-color: var(--amber); }
+.an-banner small { display: block; color: var(--iron); margin-top: 2px; }
+.an-banner button { background: none; border: 0; color: var(--iron); font-size: 1.2rem; cursor: pointer; line-height: 1; }
+
+.au-ok { margin-bottom: 18px; padding: 12px 14px; background: rgba(120, 220, 140, 0.12); border-left: 4px solid #4cc36e; color: #b8f0c6; font-size: 0.92rem; }
+.au-forgot { margin: -6px 0 18px; font-size: 0.9rem; }
+.au-forgot a { color: var(--lime); font-weight: 600; }

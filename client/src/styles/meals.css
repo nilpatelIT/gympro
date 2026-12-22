@@ -1,0 +1,98 @@
+/* ---------- meal plans ---------- */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 0 20px 16px;
+}
+.meal-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  background: #fff;
+}
+.meal-card h3 {
+  font-size: 1.125rem;
+  margin: 0 0 6px;
+}
+.meal-card p {
+  margin: 0 0 10px;
+  font-size: 0.9375rem;
+}
+.meal-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.8125rem;
+  color: var(--iron);
+}
+.meal-macros b {
+  color: #14231b;
+}
+.meal-total {
+  padding: 0 20px 16px;
+  font-size: 0.9375rem;
+  color: var(--iron);
+}
+.why-list {
+  margin: 0;
+  padding: 0 20px 12px 38px;
+  line-height: 1.7;
+}
+.meal-banner {
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  border-left: 4px solid #d98f00;
+  background: #fbf3dc;
+  border-radius: 4px;
+}
+.meal-form {
+  padding: 0 20px 20px;
+}
+.meal-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 20px 8px;
+}
+.meal-plan-head h3 {
+  margin: 0;
+}
+.meal-plan-head small {
+  display: block;
+  color: var(--iron);
+}
+.meal-edit-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e7ece8;
+}
+.meal-edit-row textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+.meal-edit-nums {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.meal-edit-nums label {
+  font-size: 0.75rem;
+  color: var(--iron);
+}
+.meal-edit-nums input {
+  display: block;
+  width: 78px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}

@@ -1,0 +1,88 @@
+/* ---------- member segments ---------- */
+.seg-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.seg-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  border-top: 4px solid var(--seg, var(--line));
+}
+.seg-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.seg-card h3 {
+  font-size: 1.25rem;
+}
+.seg-count {
+  font-family: var(--font-display, inherit);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.seg-desc {
+  margin: 6px 0 12px;
+  color: var(--iron);
+  font-size: 0.9375rem;
+}
+.seg-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+}
+.seg-stats dt {
+  color: var(--iron);
+  font-size: 0.75rem;
+}
+.seg-stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+.seg-action {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.seg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--seg, var(--iron));
+}
+.seg-chart {
+  padding: 0 20px 16px;
+}
+.seg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 0 20px 16px;
+  font-size: 0.875rem;
+}
+.seg-tip {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.875rem;
+}
+.seg-note {
+  padding: 0 20px 16px;
+  color: var(--iron);
+  font-size: 0.875rem;
+}
+.seg-names {
+  padding: 0 20px 16px;
+  font-size: 0.9375rem;
+}

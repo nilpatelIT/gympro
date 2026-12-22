@@ -1,0 +1,160 @@
+/* ---------- trainer: workout templates page ---------- */
+.tp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tp-bar input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.tp-bar input,
+.tp-bar select {
+  padding: 9px 12px;
+}
+.tp-bar select {
+  width: auto;
+  flex: 0 1 170px;
+  min-width: 0;
+}
+.tp-mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tp-count {
+  margin: 0 0 12px;
+  color: var(--iron);
+  font-size: 0.875rem;
+}
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.tp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.tp-card.mine {
+  border-color: var(--accent);
+}
+.tp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tp-head h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.tp-badge {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.tp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tp-tag {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--iron);
+}
+.tp-desc {
+  margin: 0;
+  color: var(--iron);
+  font-size: 0.9375rem;
+}
+.tp-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.tp-week span {
+  padding: 5px 0;
+  border-radius: 6px;
+  background: var(--line);
+  color: var(--iron);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0.55;
+}
+.tp-week span.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 1;
+}
+.tp-meta {
+  font-size: 0.8125rem;
+  color: var(--iron);
+}
+.tp-days {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--line) 45%, transparent);
+  font-size: 0.9rem;
+}
+.tp-days ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.tp-days li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+.tp-days li span {
+  color: var(--iron);
+}
+.tp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+.tp-actions .btn {
+  padding: 7px 16px;
+}
+.tp-empty {
+  padding: 40px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--iron);
+}
+.tp-assign {
+  display: grid;
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .tp-grid {
+    grid-template-columns: 1fr;
+  }
+}

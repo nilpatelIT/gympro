@@ -1,0 +1,358 @@
+/* ---------- Stage 7: meal plan, gym crowd, my profile ---------- */
+/* Theme tokens only, so it follows Iron Night (members) and Clean Pro (trainer/admin). Loads after meals.css and crowd.css. */
+:root {
+  --heat-quiet: #3dd6c3;
+  --heat-mod: var(--amber);
+  --heat-busy: #ff6b4a;
+}
+
+/* ----- meal plan: meals as numbered rows ----- */
+.meal-grid {
+  display: block;
+  padding: 0 20px 8px;
+}
+.meal-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: start;
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.meal-card:first-child {
+  border-top: 0;
+}
+.meal-no {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.meal-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+.meal-card p {
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.meal-macros {
+  gap: 6px 16px;
+}
+.meal-macros span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.meal-macros span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.meal-macros span:nth-child(2)::before {
+  background: var(--amber);
+}
+.meal-macros span:nth-child(3)::before {
+  background: var(--heat-busy);
+}
+.meal-macros b {
+  color: var(--ink);
+}
+.meal-kcal {
+  text-align: right;
+}
+.meal-kcal b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.meal-kcal span {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.meal-total {
+  padding: 8px 20px 18px;
+  color: var(--iron);
+}
+.meal-total p {
+  margin: 10px 0 0;
+}
+.meal-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.meal-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.meal-banner {
+  border-left-color: var(--amber);
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.macro-strip .stat {
+  border-top: 3px solid var(--iron);
+}
+.macro-strip .stat:nth-child(2) {
+  border-top-color: var(--accent);
+}
+.macro-strip .stat:nth-child(3) {
+  border-top-color: var(--amber);
+}
+.macro-strip .stat:nth-child(4) {
+  border-top-color: var(--heat-busy);
+}
+.why-list {
+  list-style: none;
+  counter-reset: why;
+  padding: 0 20px 12px;
+}
+.why-list li {
+  counter-increment: why;
+  position: relative;
+  padding: 6px 0 6px 40px;
+}
+.why-list li::before {
+  content: counter(why, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+@media (max-width: 520px) {
+  .meal-card {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .meal-kcal {
+    grid-column: 2;
+    margin-top: 10px;
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .meal-kcal b {
+    display: inline;
+    font-size: 1.75rem;
+  }
+}
+
+/* ----- gym crowd ----- */
+.crowd-now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.crowd-now b {
+  color: var(--ink);
+}
+.crowd-dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--iron);
+}
+.crowd-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: crowd-pulse 1.8s ease-out infinite;
+}
+.crowd-dot.lvl-quiet {
+  background: var(--heat-quiet);
+}
+.crowd-dot.lvl-moderate {
+  background: var(--heat-mod);
+}
+.crowd-dot.lvl-busy {
+  background: var(--heat-busy);
+}
+@keyframes crowd-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+.crowd-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.crowd-slots > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border-left: 1px solid var(--line);
+}
+.crowd-slots > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.crowd-slots span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.crowd-slots b {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 700;
+}
+.crowd-slots .q b {
+  color: var(--heat-quiet);
+}
+.crowd-slots .b b {
+  color: var(--heat-busy);
+}
+@media (max-width: 700px) {
+  .crowd-slots {
+    grid-template-columns: 1fr;
+  }
+  .crowd-slots > div,
+  .crowd-slots > div:first-child {
+    padding: 14px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .crowd-slots > div:first-child {
+    border-top: 0;
+  }
+}
+.crowd td {
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--heat-mod) calc(8% + var(--heat) * 60%), transparent);
+}
+.crowd td.lvl-quiet {
+  background: color-mix(in srgb, var(--heat-quiet) calc(10% + var(--heat) * 60%), transparent);
+}
+.crowd td.lvl-busy {
+  background: color-mix(in srgb, var(--heat-busy) calc(25% + var(--heat) * 60%), transparent);
+}
+.crowd tr.today th {
+  text-decoration: none;
+  padding-left: 8px;
+  color: var(--accent-ink);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.sw-quiet {
+  background: color-mix(in srgb, var(--heat-quiet) 60%, transparent);
+}
+.sw-mod {
+  background: color-mix(in srgb, var(--heat-mod) 50%, transparent);
+}
+.sw-busy {
+  background: color-mix(in srgb, var(--heat-busy) 85%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .crowd-dot::after {
+    animation: none;
+  }
+}
+
+/* ----- my profile + meal-plan form: underline fields ----- */
+.pf-id {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 24px;
+}
+.pf-avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.pf-id h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+.pf-id p {
+  margin: 2px 0 0;
+  color: var(--iron);
+}
+.pf-panel .field > span,
+.meal-form .field > span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.pf-panel .field input:not([type="checkbox"]),
+.pf-panel .field select,
+.meal-form .field input:not([type="checkbox"]),
+.meal-form .field select {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.0625rem;
+}
+.pf-panel .field input:not([type="checkbox"]):hover,
+.pf-panel .field select:hover,
+.meal-form .field input:not([type="checkbox"]):hover,
+.meal-form .field select:hover {
+  border-bottom-color: var(--iron);
+}
+.pf-panel .field input:not([type="checkbox"]):focus,
+.pf-panel .field select:focus,
+.meal-form .field input:not([type="checkbox"]):focus,
+.meal-form .field select:focus {
+  outline: none;
+  box-shadow: none;
+  border-bottom-color: var(--accent);
+}
+.pf-panel .field input:disabled {
+  color: var(--iron);
+  border-bottom-style: dashed;
+}

@@ -1,0 +1,14 @@
+.mp-drop { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; border: 2px dashed var(--line); border-radius: var(--radius-sm, 10px); text-align: center; }
+.mp-drop img { max-width: 100%; max-height: 280px; border-radius: 8px; }
+.mp-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.mp-items { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.mp-items th, .mp-items td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.mp-items input[type="number"] { width: 70px; }
+.mp-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; }
+.mp-tag.db { background: var(--ok-bg); color: var(--ok-fg); }
+.mp-tag.est { background: var(--warn-bg); color: var(--warn-fg); }
+.mp-total { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; font-weight: 600; }
+.mp-bar { height: 8px; border-radius: 4px; background: var(--mute-bg); overflow: hidden; margin-top: 4px; }
+.mp-bar > i { display: block; height: 100%; background: var(--accent); }
+.mp-day { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.mp-log { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }

@@ -1,0 +1,284 @@
+/* ---------- toasts ---------- */
+.toasts {
+  position: fixed;
+  z-index: 200;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px 14px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: #14181a;
+  color: #f2f5f3;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-weight: 600;
+  animation: toast-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.toast.error {
+  border-left-color: #ff6b4a;
+}
+.toast.info {
+  border-left-color: #3dd6c3;
+}
+.toast span {
+  flex: 1;
+}
+.toast button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #9aa59f;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.toast button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.toast button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 900px) {
+  .toasts {
+    left: 16px;
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* ---------- empty states ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 44px 20px;
+  text-align: center;
+  color: var(--iron);
+}
+.empty-state.compact {
+  padding: 26px 16px;
+}
+.es-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.empty-state.compact .es-icon {
+  width: 48px;
+  height: 48px;
+}
+.es-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.es-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.empty-state p {
+  margin: 0;
+  max-width: 380px;
+}
+.empty-state .btn {
+  margin-top: 12px;
+}
+/* ---------- AI usage meter ---------- */
+.ai-meter {
+  min-width: 240px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: 0.8125rem;
+}
+.ai-meter-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--iron);
+  font-weight: 600;
+}
+.ai-meter-top b {
+  color: var(--ink);
+}
+.ai-meter-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.ai-meter-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width 0.4s;
+}
+.ai-meter.warn .ai-meter-bar i {
+  background: var(--amber);
+}
+.ai-meter.bad .ai-meter-bar i {
+  background: #ff6b4a;
+}
+.ai-meter small {
+  display: block;
+  margin-top: 8px;
+  color: var(--iron);
+}
+
+/* ---------- exercise photos ---------- */
+.ex-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ex-row .ex-name {
+  flex: 1;
+  min-width: 0;
+}
+.ex-thumb {
+  position: relative;
+  flex: none;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.ex-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ex-alt {
+  animation: ex-flip 2.4s ease-in-out infinite;
+}
+@keyframes ex-flip {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  55%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.ex-fallback {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.ex-fallback svg {
+  width: 50%;
+  height: 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-alt {
+    animation: none;
+    opacity: 0;
+  }
+}
+/* ---------- grouped member menu + sub tabs ---------- */
+.nav-group {
+  padding: 16px 14px 6px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--iron);
+  opacity: 0.8;
+}
+.nav-group:first-child {
+  padding-top: 4px;
+}
+.nav-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.nav-label small {
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.subtabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.subtab {
+  flex: none;
+  margin-bottom: -1px;
+  padding: 12px 16px;
+  border-bottom: 3px solid transparent;
+  color: var(--iron);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.subtab:hover {
+  color: var(--ink);
+}
+.subtab.on {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}

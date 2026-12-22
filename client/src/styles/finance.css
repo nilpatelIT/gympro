@@ -1,0 +1,70 @@
+/* ---------- expenses, finance, reports ---------- */
+.fin-month {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fin-month input {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+.fin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fin-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.fin-neg {
+  color: #8a1f14;
+}
+.fin-pos {
+  color: #14502f;
+}
+.fin-note {
+  margin: 0;
+  padding: 0 20px 16px;
+  color: var(--iron);
+  font-size: 0.875rem;
+}
+.rep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.rep-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rep-card h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.rep-card p {
+  margin: 0;
+  color: var(--iron);
+  font-size: 0.9375rem;
+}
+.rep-card .field input {
+  width: 100%;
+}
+.rep-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 800px) {
+  .fin-split {
+    grid-template-columns: 1fr;
+  }
+}

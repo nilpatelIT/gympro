@@ -1,0 +1,40 @@
+/* ---------- enquiries ---------- */
+.badge.overdue {
+  background: #f6d9d4;
+  color: #8a1f14;
+}
+.field textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  resize: vertical;
+}
+.activity-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.activity-list li {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e7ece8;
+  font-size: 0.9375rem;
+}
+.activity-list li:last-child {
+  border-bottom: 0;
+}
+.activity-list time {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--iron);
+}
+.convert-intro {
+  margin: 0 0 16px;
+  color: var(--iron);
+}

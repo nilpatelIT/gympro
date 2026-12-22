@@ -1,0 +1,301 @@
+/* ---------- Stage 2: member bottom tab bar + new Home ---------- */
+/* Uses the tokens from theme.css (--paper, --line, --accent, --iron ...), so it follows the active skin. */
+
+/* bottom tab bar: phones and small tablets only */
+.tabbar {
+  display: none;
+}
+@media (max-width: 900px) {
+  .has-tabbar .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .has-tabbar .main {
+    padding-bottom: 104px;
+  }
+  .has-tabbar .topbar .icon-btn {
+    display: none; /* "More" in the tab bar opens the menu instead */
+  }
+}
+.tab {
+  flex: 1;
+  min-width: 44px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  color: var(--iron);
+  font: 600 11px/1 var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tab.on {
+  color: var(--accent);
+}
+.tab.on svg {
+  filter: drop-shadow(0 0 6px var(--accent-soft));
+}
+.tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* Home */
+.hh-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.hh-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.hh-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  line-height: 1;
+}
+.hh-streak {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.hh-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 16px;
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hh-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.hh-pair .hh-card {
+  margin-bottom: 0;
+}
+.hh-pair + .hh-card {
+  margin-top: 16px;
+}
+.hh-goal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.hh-ring {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: none;
+}
+.hh-ring svg {
+  transform: rotate(-90deg);
+}
+.hh-ring circle {
+  fill: none;
+  stroke-width: 12;
+}
+.hh-ring-bg {
+  stroke: var(--mute-bg);
+}
+.hh-ring-fg {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s ease;
+}
+.hh-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hh-ring-text b {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+.hh-ring-text span {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.hh-ring-empty {
+  width: 132px;
+  height: 132px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 12px solid var(--mute-bg);
+  border-radius: 50%;
+  color: var(--iron);
+}
+.hh-line {
+  margin: 6px 0 10px;
+  color: var(--iron);
+}
+.hh-link {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.hh-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+.hh-big {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 700;
+}
+.hh-big small {
+  margin-left: 8px;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--iron);
+}
+.hh-plan .hh-line {
+  margin: 2px 0 6px;
+}
+.hh-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--mute-bg);
+  margin-bottom: 8px;
+}
+.hh-bar div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.hh-title {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  line-height: 1;
+}
+.hh-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.hh-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hh-list li:last-child {
+  border-bottom: 0;
+}
+.hh-list b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hh-start {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.hh-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hh-tile {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.hh-tile b {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.hh-tile span {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--iron);
+}
+.hh-coach p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+.hh-card:focus-visible,
+.hh-tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .hh-goal {
+    gap: 14px;
+  }
+  .hh-ring,
+  .hh-ring-empty {
+    width: 112px;
+    height: 112px;
+  }
+  .hh-ring svg {
+    width: 112px;
+    height: 112px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh-ring-fg {
+    transition: none;
+  }
+}

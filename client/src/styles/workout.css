@@ -1,0 +1,271 @@
+/* ---------- workout plans + logging (trainer portal, member "My workout") ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 0.9375rem;
+}
+
+.plan-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+.plan-day {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+.plan-day.today {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 2px rgba(242, 177, 52, 0.35);
+}
+.plan-day > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f4f7f5;
+  border-bottom: 1px solid var(--line);
+}
+.plan-day > header h3 {
+  font-size: 1.25rem;
+}
+.plan-day ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.plan-day li {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e7ece8;
+}
+.plan-day li:last-child {
+  border-bottom: 0;
+}
+.ex-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+}
+.ex-target {
+  color: var(--iron);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.log-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: end;
+}
+.log-form.with-name {
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto;
+}
+.log-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--iron);
+}
+.log-form input {
+  padding: 6px 8px;
+}
+.log-form .btn {
+  padding: 7px 14px;
+}
+.done-tag {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--floor);
+  font-weight: 600;
+}
+
+/* plan builder (inside a modal) */
+.builder-day {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-top: 14px;
+}
+.builder-day > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f4f7f5;
+  border-bottom: 1px solid var(--line);
+}
+.builder-day > header h3 {
+  font-size: 1.125rem;
+}
+.builder-ex {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 8px 12px 0;
+  align-items: center;
+}
+.builder-ex-head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 8px 12px 0;
+  font-size: 0.75rem;
+  color: var(--iron);
+}
+.builder-day .add-ex {
+  margin: 8px 12px 12px;
+}
+.day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .log-form,
+  .log-form.with-name {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .log-form.with-name > :first-child,
+  .log-form .btn {
+    grid-column: 1 / -1;
+  }
+  .builder-ex,
+  .builder-ex-head {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+}
+
+/* ---------- template picker + plan builder extras ---------- */
+.day-focus {
+  font-weight: 400;
+  color: var(--iron);
+}
+.day-head-left {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.day-select {
+  padding: 4px 8px;
+}
+.focus-input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+}
+.tpl-save {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.tpl-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.tpl-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tpl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tpl-filters input,
+.tpl-filters select {
+  padding: 8px 10px;
+}
+.tpl-filters input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.tpl-list {
+  display: grid;
+  gap: 12px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.tpl-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  padding: 14px;
+}
+.tpl-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tpl-title-row h3 {
+  font-size: 1.25rem;
+}
+.tpl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.tpl-tag {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef3ef;
+  color: var(--iron);
+}
+.tpl-desc {
+  margin: 0 0 8px;
+  color: var(--iron);
+  font-size: 0.9375rem;
+}
+.tpl-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #f4f7f5;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.tpl-preview ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.tpl-preview li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+.tpl-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.tpl-actions .btn {
+  padding: 7px 16px;
+}

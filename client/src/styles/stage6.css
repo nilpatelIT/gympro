@@ -1,0 +1,180 @@
+/* ---------- Stage 6: tables as cards on phones, trainer member cards, dark-mode chart fixes ---------- */
+/* Uses the theme tokens, so it follows the active skin and dark mode. */
+
+/* ----- tables built with <DataTable> become cards on phones ----- */
+@media (max-width: 700px) {
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap tr,
+  .table-wrap td {
+    display: block;
+  }
+  .table-wrap table {
+    min-width: 0;
+    width: 100%;
+  }
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .table-wrap tr {
+    margin: 12px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+  .table-wrap tbody tr:hover {
+    background: var(--paper);
+  }
+  .table-wrap td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 9px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+  }
+  .table-wrap td:last-child {
+    border-bottom: 0;
+  }
+  .table-wrap td::before {
+    content: attr(data-label);
+    flex: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--iron);
+    text-align: left;
+  }
+  .table-wrap td[data-label=""]::before,
+  .table-wrap td:first-child::before {
+    display: none;
+  }
+  .table-wrap td:first-child {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .table-wrap td.actions {
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .table-wrap td.table-msg {
+    display: block;
+    text-align: center;
+  }
+  .table-wrap td.table-msg::before {
+    display: none;
+  }
+}
+
+/* ----- trainer: My members as cards ----- */
+.mcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+.mcard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.mcard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.mcard-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.mcard-name {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+.mcard-sub {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--iron);
+}
+.mcard-top .badge {
+  margin-left: auto;
+}
+.mcard-rows {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9375rem;
+}
+.mcard-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mcard-rows dt {
+  color: var(--iron);
+}
+.mcard-rows dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+.mcard .btn {
+  width: 100%;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcard {
+    transition: none;
+  }
+  .mcard:hover {
+    transform: none;
+  }
+}
+
+/* ----- dark-mode chart fixes: the old fixed brand colours on chart shapes follow the theme ----- */
+.recharts-wrapper [fill="#17352e" i] {
+  fill: var(--accent);
+}
+.recharts-wrapper [stroke="#17352e" i] {
+  stroke: var(--accent);
+}
+.recharts-wrapper [stroke="#d9dfdb" i] {
+  stroke: var(--line);
+}
+.recharts-wrapper [fill="#5f6f69" i] {
+  fill: var(--iron);
+}
+.recharts-wrapper [fill="#eef1ee" i] {
+  fill: var(--accent-soft);
+}

@@ -1,0 +1,573 @@
+/* GymPro theme, stage 1: colours, type and shared components for the whole app.
+   Two skins on one set of tokens, chosen by data-theme on <html>:
+     clean = Clean Pro   (light, electric blue)  admin, trainer and the login screen
+     iron  = Iron Night  (near-black, lime)      members
+   Load this file AFTER index.css (see main.jsx). The old tokens (--floor, --chalk, --paper...) keep their names so
+   every existing page picks up the new look without editing it. */
+
+/* ---------- Clean Pro ---------- */
+:root[data-theme="clean"] {
+  --floor: #2455f4;
+  --floor-2: #1b44d6;
+  --chalk: #f4f5f8;
+  --paper: #ffffff;
+  --ink: #0f172a;
+  --iron: #596275;
+  --line: #e4e7ec;
+  --amber: #f59e0b;
+  --amber-ink: #7a4b00;
+  --danger: #d92d20;
+  --focus: #1d4ed8;
+
+  --accent: #2455f4;
+  --accent-ink: #1b3fc2;
+  --accent-soft: #e8eeff;
+  --on-accent: #ffffff;
+  --surface-2: #f8f9fc;
+  --hero: #0f172a;
+
+  --ok-bg: #e4f6ea;
+  --ok-fg: #0f6b35;
+  --warn-bg: #fff3d1;
+  --warn-fg: #7a4b00;
+  --bad-bg: #fde8e6;
+  --bad-fg: #a3231a;
+  --mute-bg: #eceff3;
+  --mute-fg: #475467;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px rgba(16, 24, 40, 0.06);
+
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Iron Night ---------- */
+:root[data-theme="iron"] {
+  --floor: #c6ff3d; /* lime: buttons, links, progress */
+  --floor-2: #d9ff7a;
+  --chalk: #0b0d0c;
+  --paper: #151816;
+  --ink: #f2f5f3;
+  --iron: #9aa59f;
+  --line: #272d29;
+  --amber: #ffb020;
+  --amber-ink: #ffd68a;
+  --danger: #ff7a6e;
+  --focus: #8fd8ff;
+
+  --accent: #c6ff3d;
+  --accent-ink: #c6ff3d;
+  --accent-soft: rgba(198, 255, 61, 0.12);
+  --on-accent: #0b0d0c;
+  --surface-2: #1b1f1c;
+  --hero: #1b1f1c;
+
+  --ok-bg: rgba(198, 255, 61, 0.14);
+  --ok-fg: #c6ff3d;
+  --warn-bg: rgba(255, 176, 32, 0.16);
+  --warn-fg: #ffd68a;
+  --bad-bg: rgba(255, 122, 110, 0.16);
+  --bad-fg: #ffa59b;
+  --mute-bg: #232824;
+  --mute-fg: #b4beb8;
+
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Inter", sans-serif;
+  color-scheme: dark;
+}
+
+/* ---------- type ---------- */
+body {
+  font-size: 15.5px;
+  letter-spacing: -0.005em;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.25rem;
+}
+.stat b,
+.days b,
+.tg-goal,
+.coach-next b {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+[data-theme="clean"] .stat b {
+  font-size: 2.25rem;
+}
+[data-theme="clean"] .days b {
+  font-size: 3.75rem;
+}
+[data-theme="iron"] h1,
+[data-theme="iron"] h2,
+[data-theme="iron"] h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+[data-theme="iron"] h1 {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+[data-theme="iron"] h2 {
+  font-size: 1.5rem;
+}
+[data-theme="iron"] .stat b,
+[data-theme="iron"] .days b {
+  letter-spacing: 0;
+}
+a {
+  color: var(--accent-ink);
+}
+
+/* ---------- controls ---------- */
+input:not([type="checkbox"]),
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:not([type="checkbox"]):hover,
+select:hover,
+textarea:hover {
+  border-color: var(--iron);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--iron);
+  opacity: 0.8;
+}
+input:disabled {
+  background: var(--surface-2);
+  color: var(--iron);
+}
+[data-theme="iron"] input:not([type="checkbox"]),
+[data-theme="iron"] select,
+[data-theme="iron"] textarea {
+  background: #0f1211;
+  border-color: #2f3732;
+}
+[data-theme="iron"] select option {
+  background: #151816;
+  color: #f2f5f3;
+}
+input[type="range"] {
+  accent-color: var(--accent);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.btn {
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  letter-spacing: 0;
+  transition: background 0.15s, transform 0.05s;
+}
+.btn:hover {
+  background: var(--floor-2);
+  border-color: var(--floor-2);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn.ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--iron);
+}
+.btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+.btn.danger:hover {
+  background: var(--danger);
+  filter: brightness(0.92);
+}
+.btn.light {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn.light:hover {
+  background: var(--surface-2);
+}
+.link-btn {
+  color: var(--accent-ink);
+}
+.link-btn.danger {
+  color: var(--danger);
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+
+/* ---------- app shell ---------- */
+.sidebar {
+  background: var(--paper);
+  color: var(--iron);
+  border-right: 1px solid var(--line);
+}
+.sidebar .brand {
+  color: var(--ink);
+}
+.nav {
+  gap: 4px;
+}
+.nav a {
+  color: var(--iron);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+.nav a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.nav a.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+.who {
+  border-top: 1px solid var(--line);
+}
+.who strong {
+  color: var(--ink);
+}
+.who span {
+  color: var(--iron);
+}
+.topbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .brand {
+  color: var(--ink);
+}
+.overlay {
+  background: rgba(8, 12, 22, 0.55);
+  backdrop-filter: blur(3px);
+}
+.scrim {
+  background: rgba(8, 12, 22, 0.55);
+}
+[data-theme="iron"] .sidebar {
+  background: #0f1211;
+}
+[data-theme="iron"] .nav a.active {
+  color: var(--accent);
+}
+
+/* ---------- panels and stats ---------- */
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.panel-head {
+  border-bottom-color: var(--line);
+}
+.stat-strip {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  gap: 16px;
+}
+.stat {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.stat b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.stat span {
+  color: var(--ink);
+}
+.days b {
+  color: var(--ink);
+}
+[data-theme="iron"] .days b {
+  color: var(--accent);
+}
+.page-head p,
+.muted,
+.empty {
+  color: var(--iron);
+}
+.list li,
+.kv > div,
+td {
+  border-bottom-color: var(--line);
+}
+.existing,
+.csv-sample,
+code {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+/* ---------- tables ---------- */
+.toolbar {
+  border-bottom-color: var(--line);
+}
+th {
+  background: var(--surface-2);
+  color: var(--iron);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom-color: var(--line);
+}
+tbody tr {
+  transition: background 0.12s;
+}
+tbody tr:hover {
+  background: var(--surface-2);
+}
+.pager {
+  border-top-color: var(--line);
+}
+
+/* ---------- badges, notices ---------- */
+.badge {
+  padding: 3px 10px;
+  letter-spacing: 0.01em;
+}
+.badge.active,
+.sg-tag.t-increase {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.badge.warn,
+.sg-tag.t-deload,
+.alert-amber {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.badge.risk-high,
+.badge.overdue {
+  background: var(--bad-bg);
+  color: var(--bad-fg);
+}
+.badge.inactive,
+.sg-tag {
+  background: var(--mute-bg);
+  color: var(--mute-fg);
+}
+.form-error {
+  background: var(--bad-bg);
+  color: var(--bad-fg);
+  border-radius: var(--radius-sm);
+}
+.notice,
+.preview {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-radius: var(--radius-sm);
+}
+.alert-amber {
+  border-left-color: var(--amber);
+}
+
+/* ---------- dialogs ---------- */
+.dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+.dialog-head {
+  border-bottom-color: var(--line);
+}
+
+/* ---------- progress ---------- */
+.track,
+.pg-bar,
+.bal-track {
+  background: var(--mute-bg);
+}
+.fill,
+.pg-bar > div,
+.bal-fill {
+  background: var(--accent);
+}
+
+/* ---------- login screen ---------- */
+.auth-art {
+  background: linear-gradient(155deg, #0b1220 0%, #101c38 55%, #1a2e63 100%);
+  color: #fff;
+}
+.auth-art p {
+  color: #a9b6d6;
+}
+.auth-form .brand {
+  color: var(--ink);
+}
+
+/* ---------- feature pages: replace hard-coded light colours with tokens ---------- */
+.coach-list li,
+.coach-proj li,
+.tg-list li,
+.sg,
+.ins-list li,
+.plan-day li,
+.activity-list li {
+  border-bottom-color: var(--line);
+}
+.coach-list.wins li,
+.sg.act-increase {
+  border-left-color: var(--ok-fg);
+}
+.coach-list.focus li,
+.sg.act-deload,
+.plateau {
+  border-left-color: var(--amber);
+}
+.ask-msg.user {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ask-msg.assistant {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.ask-chips button,
+.ask-follow button {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.ask-follow button {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.ask-chips button:hover,
+.ask-follow button:hover {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.ask-src .bad,
+.fin-neg,
+.pg-down {
+  color: var(--bad-fg);
+}
+.fin-pos,
+.pg-up {
+  color: var(--ok-fg);
+}
+.seg-card,
+.seg-tip,
+.rep-card,
+.plan-day,
+.tpl-card,
+.badge-chip {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.plan-day > header,
+.builder-day > header,
+.tpl-preview,
+.tpl-tag {
+  background: var(--surface-2);
+}
+.badge-chip.earned,
+.pr-tag {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-color: var(--amber);
+}
+.week-bars div {
+  background: var(--mute-bg);
+}
+.week-bars div.hit,
+.cal .day.visited {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.cal .day {
+  background: var(--surface-2);
+}
+.cal .day.blank {
+  background: none;
+}
+.cal .day.today {
+  outline-color: var(--amber);
+}
+.plan-day.today {
+  box-shadow: 0 0 0 2px var(--amber);
+}
+
+/* crowd heatmap: in Iron Night the cells glow lime and the number flips from white to black as the cell brightens */
+[data-theme="iron"] .crowd td {
+  background: rgba(198, 255, 61, calc(0.06 + var(--heat) * 0.84));
+  color: hsl(0 0% clamp(0%, calc((0.55 - var(--heat)) * 1000%), 100%));
+}
+[data-theme="iron"] .crowd td.lvl-quiet {
+  background: rgba(143, 216, 255, calc(0.06 + var(--heat) * 0.5));
+}
+[data-theme="iron"] .sw-quiet {
+  background: rgba(143, 216, 255, 0.5);
+}
+[data-theme="iron"] .sw-mod {
+  background: rgba(198, 255, 61, 0.4);
+}
+[data-theme="iron"] .sw-busy {
+  background: rgba(198, 255, 61, 0.95);
+}
+[data-theme="iron"] .crowd tr.today th {
+  color: var(--accent);
+}
+
+/* ---------- small polish ---------- */
+[data-theme="iron"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+[data-theme="iron"] ::-webkit-scrollbar-thumb {
+  background: #2f3732;
+  border-radius: 6px;
+}
+[data-theme="iron"] ::-webkit-scrollbar-track {
+  background: transparent;
+}

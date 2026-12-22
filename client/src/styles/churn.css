@@ -1,0 +1,79 @@
+/* ---------- churn: what-if, contact, results ---------- */
+.field textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  resize: vertical;
+}
+.ch-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ch-intro {
+  margin: 0 0 16px;
+  color: var(--iron);
+}
+.wi-controls {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+.wi-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wi-slider input[type="range"] {
+  flex: 1;
+}
+.wi-slider output {
+  min-width: 2ch;
+  font-weight: 700;
+}
+.wi-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wi-result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.wi-result div {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.wi-result b {
+  font-size: 1.5rem;
+}
+.wi-result span {
+  color: var(--iron);
+  font-size: 0.875rem;
+}
+.wi-summary {
+  margin: 0 0 12px;
+}
+.wi-note {
+  margin: 12px 0 0;
+  color: var(--iron);
+  font-size: 0.8125rem;
+}
+@media (max-width: 600px) {
+  .wi-result {
+    grid-template-columns: 1fr;
+  }
+}
